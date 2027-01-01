@@ -1,119 +1,288 @@
 ---
 layout: default
 ---
+{% comment %}
+  Homepage layout. The text, availability line and featured work come from the front matter of _pages/about.md.
+  The contact buttons come from _data/socials.yml; each one appears once its value is filled in there.
+{% endcomment %}
 <style>
-  /* The theme sets `.more-info p` to inline-block and only ever restores
-     display:block for `.address p` -- a selector this profile never matches --
-     so on a narrow screen the address lines run together and overflow the
-     viewport. Give them their own rows at every width. The gem's rule compiles
-     to `.profile .more-info p`, so match that specificity -- this block comes
-     later in document order and therefore wins. */
-  .profile .more-info p {
-    display: block;
+  .home {
+    --home-accent: #0f766e; /* the theme teal, darkened so small text is readable on white */
+    --home-muted: #4b5563;
+    --home-border: #e2e8f0;
+    font-weight: 400;
   }
 
-  /* The profile column is floated *before* the header so the photo top-aligns
-     with the name rather than starting level with the bio. Below 576px
-     .profile is width:100%, so the float would stack the photo above the
-     name -- restore name-first order there. */
-  @media (max-width: 575.98px) {
-    .post {
-      display: flex;
-      flex-direction: column;
+  .home figure {
+    margin: 0;
+  }
+
+  .home-hero {
+    display: grid;
+    grid-template-columns: 1fr 210px;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .home-hero h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+  }
+
+  .home-hero .home-role {
+    color: var(--home-muted);
+    font-size: 1.15rem;
+  }
+
+  .home-hero p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .home-hero img {
+    border-radius: 50%;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .home-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .home-links a {
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: var(--global-text-color);
+    display: inline-flex;
+    font-size: 0.95rem;
+    font-weight: 500;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    text-decoration: none;
+  }
+
+  .home-links a:hover {
+    border-color: var(--home-accent);
+    color: var(--home-accent);
+  }
+
+  .home-links a.home-links-main {
+    background: var(--home-accent);
+    border-color: var(--home-accent);
+    color: #fff;
+  }
+
+  .home-heading {
+    align-items: baseline;
+    display: flex;
+    justify-content: space-between;
+    margin: 2.75rem 0 1rem;
+  }
+
+  .home-heading h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .home-heading a,
+  .home-card-links a {
+    color: var(--home-accent);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.25rem 0;
+  }
+
+  .home-cards {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .home-card {
+    border: 1px solid var(--home-border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .home-card img {
+    aspect-ratio: 19 / 10;
+    border-bottom: 1px solid var(--home-border);
+    display: block;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .home-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0.9rem 1rem;
+  }
+
+  .home-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .home-card .home-card-venue {
+    color: var(--home-accent);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0.1rem 0 0.5rem;
+  }
+
+  .home-card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0 0 0.6rem;
+  }
+
+  .home-card-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: auto;
+  }
+
+  .home .publications {
+    margin-top: 0;
+  }
+
+  /* The theme gives paper thumbnails a sixth of the row, too small to read a wide teaser figure. */
+  @media (min-width: 576px) {
+    .home .publications .abbr {
+      flex: 0 0 30%;
+      max-width: 30%;
     }
 
-    .post > .post-header {
-      order: 1;
+    .home .publications .abbr + div {
+      flex: 0 0 70%;
+      max-width: 70%;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .home-hero {
+      gap: 1rem;
+      grid-template-columns: 1fr;
     }
 
-    .post > .profile {
-      order: 2;
+    .home-hero h1 {
+      font-size: 2.1rem;
     }
 
-    .post > article {
-      order: 3;
+    .home-photo {
+      order: -1;
+      width: 120px;
+    }
+
+    .home-cards {
+      grid-template-columns: 1fr;
     }
   }
 </style>
 
-<div class="post">
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
+{% assign socials = site.data.socials %}
 
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+<div class="home">
+  <section class="home-hero">
+    <div>
+      <h1>
+        {{ site.first_name }}
         {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
+      </h1>
+      <p class="home-role">{{ page.subtitle }}</p>
+      {{ content }}
+      {% if page.availability %}
+        <p>
+          <strong>{{ page.availability }}</strong>
+        </p>
       {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
+      <div class="home-links">
+        {% if socials.cv_pdf %}
+          <a class="home-links-main" href="{{ socials.cv_pdf | relative_url }}"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>CV</a>
+        {% endif %}
+        {% if socials.linkedin_username %}
+          <a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+        {% endif %}
+        {% if socials.github_username %}
+          <a href="https://github.com/{{ socials.github_username }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+        {% endif %}
+        {% if socials.scholar_userid %}
+          <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}"
+            ><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a
+          >
+        {% endif %}
+        {% if socials.email %}
+          <a href="mailto:{{ socials.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>{{ socials.email }}</a>
+        {% endif %}
+      </div>
+    </div>
+    {% if page.profile.image %}
+      {% assign photo_path = page.profile.image | prepend: 'assets/img/' %}
+      {% capture photo_alt %}Portrait of {{ site.first_name }} {{ site.last_name }}{% endcapture %}
+      <div class="home-photo">
+        {% include figure.liquid loading="eager" path=photo_path sizes="210px" alt=photo_alt cache_bust=true %}
       </div>
     {% endif %}
+  </section>
 
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% if site.plugins contains 'al_newsletter' %}
-        {% include plugins/al_newsletter_form_center_margin.liquid %}
-      {% else %}
-        {% include newsletter.liquid center=true %}
-      {% endif %}
-    {% endif %}
-  </article>
+  {% if page.featured_work %}
+    <div class="home-heading">
+      <h2>Featured work</h2>
+    </div>
+    <div class="home-cards">
+      {% for work in page.featured_work %}
+        <article class="home-card">
+          {% include figure.liquid loading="eager" path=work.image sizes="(min-width: 768px) 290px, 95vw" alt=work.image_alt %}
+          <div class="home-card-body">
+            <h3>{{ work.title }}</h3>
+            <div class="home-card-venue">{{ work.venue }}</div>
+            <p>{{ work.summary }}</p>
+            <div class="home-card-links">
+              {% if work.paper -%}
+                <a href="{{ work.paper }}" aria-label="{{ work.title }} paper">Paper</a>
+              {%- endif %}
+              {% if work.code -%}
+                <a href="{{ work.code }}" aria-label="{{ work.title }} code">Code</a>
+              {%- endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if page.announcements.enabled %}
+    <div class="home-heading">
+      <h2>News</h2>
+      <a href="{{ '/news/' | relative_url }}">All news</a>
+    </div>
+    {% include news.liquid limit=true %}
+  {% endif %}
+
+  {% if page.latest_posts.enabled %}
+    <div class="home-heading">
+      <h2>Latest posts</h2>
+      <a href="{{ '/blog/' | relative_url }}">All posts</a>
+    </div>
+    {% include latest_posts.liquid %}
+  {% endif %}
+
+  {% if page.selected_papers %}
+    <div class="home-heading">
+      <h2>More publications</h2>
+      <a href="{{ '/publications/' | relative_url }}">All publications</a>
+    </div>
+    {% include selected_papers.liquid %}
+  {% endif %}
 </div>

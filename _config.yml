@@ -8,17 +8,16 @@ middle_name: ""
 last_name: Huang
 contact_note: >
   The best way to reach me is by email.
+tagline: 3D vision and neural rendering # follows the name in the homepage title, in search results and in shared links
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal academic website of Zhentao Huang — PhD student in 3D reconstruction and neural rendering at the University of Guelph.
+  PhD student at the University of Guelph working on 3D reconstruction and neural rendering: Gaussian Splatting, neural radiance fields and multi-view stereo.
 # The script at the end counts the visit with MapMyVisitors (stats: https://mapmyvisitors.com/web/1c6ir).
 # It lives here because the footer is on every page. The hostname check keeps local previews out of the
 # numbers, so update it if the site ever moves to another domain.
 footer_text: >
-  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-  Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-  Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
+  Built with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> and <a href="https://github.com/alshedivat/al-folio" target="_blank">al-folio</a>.
   <script>if (location.hostname === "zhentaohuang.github.io") new Image().src = "https://mapmyvisitors.com/map.png?cl=ffffff&w=a&t=n&d=p3tjSN1HrpbQXMKtvQE6U_3fr13lO8wwO5ucLBtmf7U";</script>
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+keywords: Zhentao Huang, 3D vision, 3D reconstruction, neural rendering, Gaussian Splatting, neural radiance fields, multi-view stereo
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.svg # teal ZH monogram at assets/img/favicon.svg (an emoji like the atom also works here)
 
@@ -69,7 +68,7 @@ al_folio:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
 search_enabled: false
 socials_in_search: true
 posts_in_search: true
@@ -83,9 +82,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: https://zhentaohuang.github.io/assets/img/og_image.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -165,7 +164,7 @@ collections:
   news:
     defaults:
       layout: post
-    output: true
+    output: false # the items are one-liners shown on the homepage and /news/, so they get no page of their own
   projects:
     output: true
   teachings:
@@ -191,8 +190,10 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
+  - AGENTS.md
   - al-folio-upgrade-report.md
   - bin/
+  - CLAUDE.md
   - CONTRIBUTING.md
   - CUSTOMIZE.md
   - Dockerfile
@@ -204,13 +205,12 @@ exclude:
   - Gemfile.lock
   - INSTALL.md
   - LICENSE
-  - lighthouse_results/
   - package.json
   - package-lock.json
-  - _pages/about_einstein.md
   - purgecss.config.js
   - README.md
-  - readme_preview/
+  - requirements.txt
+  - test/
   - gems/
   - migrations/
   - vendor
@@ -653,25 +653,3 @@ third_party_libraries:
       js: "https://cdn.jsdelivr.net/npm/vega-lite@{{version}}/build/vega-lite.min.js"
       js_map: "https://cdn.jsdelivr.net/npm/vega-lite@{{version}}/build/vega-lite.min.js.map"
     version: "5.16.3"
-
-# -----------------------------------------------------------------------------
-# Get external JSON data
-# -----------------------------------------------------------------------------
-
-jekyll_get_json:
-  - data: resume
-    json: assets/json/resume.json # it can also be an url
-
-jsonresume:
-  - basics
-  - work
-  - education
-  - publications
-  - projects
-  - volunteer
-  - awards
-  - certificates
-  - skills
-  - languages
-  - interests
-  - references

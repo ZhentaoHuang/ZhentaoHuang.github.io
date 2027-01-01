@@ -1,8 +1,8 @@
 ---
 layout: page
 permalink: /repositories/
-title: Repositories
-description: Open-source code.
+title: Code
+description: Open-source implementations from my research.
 nav: true
 nav_order: 4
 ---

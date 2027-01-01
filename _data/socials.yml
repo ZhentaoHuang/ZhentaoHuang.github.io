@@ -5,10 +5,8 @@ email: zhentao@uoguelph.ca # your email address
 scholar_userid: W_UynJcAAAAJ # your Google Scholar ID
 github_username: ZhentaoHuang # your GitHub username
 research_gate_profile: Zhentao_Huang # your ResearchGate profile slug (researchgate.net/profile/<slug>)
-rss_icon: true # comment this line to hide the RSS icon
 
-# TODO Zhentao: uncomment and fill these in if you have them:
-# orcid_id: # your ORCID iD (e.g., 0000-0002-1825-0097)
-# linkedin_username: # your LinkedIn username
-# x_username: # your X/Twitter handle
+# TODO Zhentao: fill these in to show the CV and LinkedIn buttons on the homepage:
 # cv_pdf: /assets/pdf/cv.pdf # path to your CV PDF once you add one
+# linkedin_username: # the last part of your linkedin.com/in/... address
+# orcid_id: # your ORCID iD (e.g., 0000-0002-1825-0097)
