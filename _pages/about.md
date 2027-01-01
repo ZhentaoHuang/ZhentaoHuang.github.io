@@ -12,7 +12,6 @@ profile:
     <p>School of Computer Science</p>
     <p>University of Guelph</p>
     <p>Guelph, ON, Canada</p>
-    <img src="https://mapmyvisitors.com/map.png?cl=ffffff&w=a&t=n&d=p3tjSN1HrpbQXMKtvQE6U_3fr13lO8wwO5ucLBtmf7U" alt="" aria-hidden="true" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page

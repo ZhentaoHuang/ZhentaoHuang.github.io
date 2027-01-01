@@ -10,10 +10,14 @@ contact_note: >
   The best way to reach me is by email.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Personal academic website of Zhentao Huang — PhD student in 3D reconstruction and neural rendering at the University of Guelph.
+# The script at the end counts the visit with MapMyVisitors (stats: https://mapmyvisitors.com/web/1c6ir).
+# It lives here because the footer is on every page. The hostname check keeps local previews out of the
+# numbers, so update it if the site ever moves to another domain.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
+  <script>if (location.hostname === "zhentaohuang.github.io") new Image().src = "https://mapmyvisitors.com/map.png?cl=ffffff&w=a&t=n&d=p3tjSN1HrpbQXMKtvQE6U_3fr13lO8wwO5ucLBtmf7U";</script>
 keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.svg # teal ZH monogram at assets/img/favicon.svg (an emoji like the atom also works here)
