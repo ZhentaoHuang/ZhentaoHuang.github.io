@@ -1,58 +1,207 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Zhentao Huang </title> <meta name="author" content="Zhentao Huang"> <meta name="description" content="Personal academic website of Zhentao Huang — PhD student in 3D reconstruction and neural rendering at the University of Guelph. "> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title>Zhentao Huang | 3D vision and neural rendering</title> <meta name="author" content="Zhentao Huang"> <meta name="description" content="PhD student at the University of Guelph working on 3D reconstruction and neural rendering: Gaussian Splatting, neural radiance fields and multi-view stereo."> <meta name="keywords" content="Zhentao Huang, 3D vision, 3D reconstruction, neural rendering, Gaussian Splatting, neural radiance fields, multi-view stereo"> <meta property="og:site_name" content="Zhentao Huang"> <meta property="og:type" content="website"> <meta property="og:title" content="Zhentao Huang | 3D vision and neural rendering"> <meta property="og:description" content="PhD student at the University of Guelph working on 3D reconstruction and neural rendering: Gaussian Splatting, neural radiance fields and multi-view stereo."> <meta property="og:url" content="https://zhentaohuang.github.io/"> <meta property="og:image" content="https://zhentaohuang.github.io/assets/img/og_image.jpg"> <meta property="og:image:width" content="1200"> <meta property="og:image:height" content="630"> <meta name="twitter:card" content="summary_large_image"> <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Zhentao Huang",
+      "url": "https://zhentaohuang.github.io/",
+      "image": "https://zhentaohuang.github.io/assets/img/prof_pic_zhentao.jpg",
+      "jobTitle": "PhD student",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Guelph",
+        "url": "https://www.uoguelph.ca/"
+      },
+      "sameAs": ["https://github.com/ZhentaoHuang","https://scholar.google.com/citations?user=W_UynJcAAAAJ","https://www.researchgate.net/profile/Zhentao_Huang"]
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
   :root {
     --max-content-width: 930px;
   }
-</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.svg?v=626e991a67faff320562c1b1e2d6b830"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://zhentaohuang.github.io/"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">About <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">Repositories </a> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <style>
-  /* The theme sets `.more-info p` to inline-block and only ever restores
-     display:block for `.address p` -- a selector this profile never matches --
-     so on a narrow screen the address lines run together and overflow the
-     viewport. Give them their own rows at every width. The gem's rule compiles
-     to `.profile .more-info p`, so match that specificity -- this block comes
-     later in document order and therefore wins. */
-  .profile .more-info p {
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.svg?v=626e991a67faff320562c1b1e2d6b830"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://zhentaohuang.github.io/"> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">About <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">Code </a> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <style>
+  .home {
+    --home-accent: #0f766e; /* the theme teal, darkened so small text is readable on white */
+    --home-muted: #4b5563;
+    --home-border: #e2e8f0;
+    font-weight: 400;
+  }
+
+  .home figure {
+    margin: 0;
+  }
+
+  .home-hero {
+    display: grid;
+    grid-template-columns: 1fr 210px;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .home-hero h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+  }
+
+  .home-hero .home-role {
+    color: var(--home-muted);
+    font-size: 1.15rem;
+  }
+
+  .home-hero p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .home-hero img {
+    border-radius: 50%;
     display: block;
+    height: auto;
+    width: 100%;
   }
 
-  /* The profile column is floated *before* the header so the photo top-aligns
-     with the name rather than starting level with the bio. Below 576px
-     .profile is width:100%, so the float would stack the photo above the
-     name -- restore name-first order there. */
-  @media (max-width: 575.98px) {
-    .post {
-      display: flex;
-      flex-direction: column;
+  .home-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .home-links a {
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: var(--global-text-color);
+    display: inline-flex;
+    font-size: 0.95rem;
+    font-weight: 500;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    text-decoration: none;
+  }
+
+  .home-links a:hover {
+    border-color: var(--home-accent);
+    color: var(--home-accent);
+  }
+
+  .home-links a.home-links-main {
+    background: var(--home-accent);
+    border-color: var(--home-accent);
+    color: #fff;
+  }
+
+  .home-heading {
+    align-items: baseline;
+    display: flex;
+    justify-content: space-between;
+    margin: 2.75rem 0 1rem;
+  }
+
+  .home-heading h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .home-heading a,
+  .home-card-links a {
+    color: var(--home-accent);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.25rem 0;
+  }
+
+  .home-cards {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .home-card {
+    border: 1px solid var(--home-border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .home-card img {
+    aspect-ratio: 19 / 10;
+    border-bottom: 1px solid var(--home-border);
+    display: block;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .home-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0.9rem 1rem;
+  }
+
+  .home-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .home-card .home-card-venue {
+    color: var(--home-accent);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0.1rem 0 0.5rem;
+  }
+
+  .home-card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0 0 0.6rem;
+  }
+
+  .home-card-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: auto;
+  }
+
+  .home .publications {
+    margin-top: 0;
+  }
+
+  /* The theme gives paper thumbnails a sixth of the row, too small to read a wide teaser figure. */
+  @media (min-width: 576px) {
+    .home .publications .abbr {
+      flex: 0 0 30%;
+      max-width: 30%;
     }
 
-    .post > .post-header {
-      order: 1;
-    }
-
-    .post > .profile {
-      order: 2;
-    }
-
-    .post > article {
-      order: 3;
+    .home .publications .abbr + div {
+      flex: 0 0 70%;
+      max-width: 70%;
     }
   }
-</style> <div class="post"> <div class="profile float-right"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/prof_pic_zhentao-480.webp 480w,/assets/img/prof_pic_zhentao-800.webp 800w,/assets/img/prof_pic_zhentao-1400.webp 1400w," type="image/webp" sizes="(min-width: 930px) 270.0px, (min-width: 576px) 30vw, 95vw"> <img src="/assets/img/prof_pic_zhentao.jpg?v=812926e0fbeec0b8ac5eda009e0f3a78" class="img-fluid z-depth-1 rounded-circle" width="100%" height="auto" alt="prof_pic_zhentao.jpg" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </source></picture> </figure> <div class="more-info"> <p>School of Computer Science</p> <p>University of Guelph</p> <p>Guelph, ON, Canada</p> </div> </div> <header class="post-header"> <h1 class="post-title"> <span class="font-weight-bold">Zhentao</span> Huang </h1> <p class="desc">PhD student in computer vision · <a href="https://www.uoguelph.ca/" rel="external nofollow noopener" target="_blank">University of Guelph</a></p> </header> <article> <div class="clearfix"> <p>I’m Zhentao Huang, a PhD student in computer science at the <a href="https://www.uoguelph.ca/" rel="external nofollow noopener" target="_blank">University of Guelph</a>, advised by <a href="https://socs.uoguelph.ca/~minglun/" rel="external nofollow noopener" target="_blank">Professor Minglun Gong</a>. My research is in 3D reconstruction and neural rendering — how to represent, render, and edit 3D scenes efficiently — spanning Gaussian Splatting (<a href="https://github.com/ZhentaoHuang/Textured-GS" rel="external nofollow noopener" target="_blank">Textured-GS</a>), editable neural radiance fields (SealD-NeRF), and multi-view stereo.</p> <p>Feel free to reach out by email at <a href="mailto:zhentao@uoguelph.ca">zhentao@uoguelph.ca</a>, or through any of the links below.</p> </div> <h2> <a href="/news/" style="color: inherit">News</a> </h2> <div class="news"> <div class="table-responsive" style="max-height: 60vw"> <table class="table table-sm table-borderless"> <tr> <th scope="row" style="width: 20%">Jun 2026</th> <td> New preprint: <em>Skeletal-Anchored Dual Harmonics for Structured 3D Modeling</em> is on <a href="https://arxiv.org/abs/2606.07337" rel="external nofollow noopener" target="_blank">arXiv</a>. </td> </tr> <tr> <th scope="row" style="width: 20%">Apr 2026</th> <td> <em>PhysLayer: Language-Guided Layered Animation with Depth-Aware Physics</em> was accepted to <strong>ICME 2026</strong> (<a href="https://arxiv.org/abs/2604.23574" rel="external nofollow noopener" target="_blank">arXiv</a>). </td> </tr> <tr> <th scope="row" style="width: 20%">Jul 2025</th> <td> New preprint: <em>Gaussian Set Surface Reconstruction through Per-Gaussian Optimization</em> is on <a href="https://arxiv.org/abs/2507.18923" rel="external nofollow noopener" target="_blank">arXiv</a>. </td> </tr> <tr> <th scope="row" style="width: 20%">May 2025</th> <td> <em>Textured-GS</em> was published at <strong>Graphics Interface 2025</strong> (Okanagan, BC). [<a href="https://github.com/ZhentaoHuang/Textured-GS" rel="external nofollow noopener" target="_blank">code</a>] </td> </tr> <tr> <th scope="row" style="width: 20%">Dec 2024</th> <td> <em>Visibility-Aware Pixelwise View Selection for Multi-View Stereo Matching</em> appeared at <strong>ICPR 2024</strong> (Kolkata, India). </td> </tr> </table> </div> </div> <h2> <a href="/publications/" style="color: inherit">Selected publications</a> </h2> <div class="publications"> <ol class="bibliography"> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">arXiv</abbr> <figure> <picture> <img src="/assets/img/publication_preview/huang2026sadh.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="huang2026sadh.png" data-zoomable loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="huang2026sadh" class="col-sm-8"> <div class="title">Skeletal-Anchored Dual Harmonics for Structured 3D Modeling</div> <div class="author"> <em>Zhentao Huang</em>, Changhao Li, Ruizhen Hu, Hui Huang, and Minglun Gong </div> <div class="periodical"> 2026 </div> <div class="periodical"> arXiv preprint arXiv:2606.07337 </div> <div class="links"> <a href="http://arxiv.org/abs/2606.07337" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@misc</span><span class="p">{</span><span class="nl">huang2026sadh</span><span class="p">,</span>
-  <span class="na">title</span> <span class="p">=</span> <span class="s">{Skeletal-Anchored Dual Harmonics for Structured 3D Modeling}</span><span class="p">,</span>
-  <span class="na">author</span> <span class="p">=</span> <span class="s">{Huang, Zhentao and Li, Changhao and Hu, Ruizhen and Huang, Hui and Gong, Minglun}</span><span class="p">,</span>
-  <span class="na">year</span> <span class="p">=</span> <span class="s">{2026}</span><span class="p">,</span>
-  <span class="na">note</span> <span class="p">=</span> <span class="s">{arXiv preprint arXiv:2606.07337}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">ICME</abbr> <figure> <picture> <img src="/assets/img/publication_preview/xie2026physlayer.jpg" class="preview z-depth-1 rounded" width="100%" height="auto" alt="xie2026physlayer.jpg" data-zoomable loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="xie2026physlayer" class="col-sm-8"> <div class="title">PhysLayer: Language-Guided Layered Animation with Depth-Aware Physics</div> <div class="author"> Tianyidan Xie, <em>Zhentao Huang</em>, Mingjie Wang, Xin Huang, Jun Zhou, Minglun Gong, and Zili Yi </div> <div class="periodical"> <em>In IEEE International Conference on Multimedia and Expo (ICME)</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="http://arxiv.org/abs/2604.23574" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">xie2026physlayer</span><span class="p">,</span>
-  <span class="na">title</span> <span class="p">=</span> <span class="s">{PhysLayer: Language-Guided Layered Animation with Depth-Aware Physics}</span><span class="p">,</span>
-  <span class="na">author</span> <span class="p">=</span> <span class="s">{Xie, Tianyidan and Huang, Zhentao and Wang, Mingjie and Huang, Xin and Zhou, Jun and Gong, Minglun and Yi, Zili}</span><span class="p">,</span>
-  <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{IEEE International Conference on Multimedia and Expo (ICME)}</span><span class="p">,</span>
-  <span class="na">year</span> <span class="p">=</span> <span class="s">{2026}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">GI</abbr> <figure> <picture> <img src="/assets/img/publication_preview/huang2025texturedgs.jpg" class="preview z-depth-1 rounded" width="100%" height="auto" alt="huang2025texturedgs.jpg" data-zoomable loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="huang2025texturedgs" class="col-sm-8"> <div class="title">Textured-GS: Gaussian Splatting with Spatially Defined Color and Opacity</div> <div class="author"> <em>Zhentao Huang</em> and Minglun Gong </div> <div class="periodical"> <em>In Proceedings of the 51st Graphics Interface Conference (GI)</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1145/3769872.3769903" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a href="http://arxiv.org/abs/2407.09733" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://github.com/ZhentaoHuang/Textured-GS" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">huang2025texturedgs</span><span class="p">,</span>
-  <span class="na">title</span> <span class="p">=</span> <span class="s">{Textured-GS: Gaussian Splatting with Spatially Defined Color and Opacity}</span><span class="p">,</span>
-  <span class="na">author</span> <span class="p">=</span> <span class="s">{Huang, Zhentao and Gong, Minglun}</span><span class="p">,</span>
-  <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{Proceedings of the 51st Graphics Interface Conference (GI)}</span><span class="p">,</span>
-  <span class="na">pages</span> <span class="p">=</span> <span class="s">{28:1--28:9}</span><span class="p">,</span>
-  <span class="na">year</span> <span class="p">=</span> <span class="s">{2025}</span><span class="p">,</span>
-  <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.1145/3769872.3769903}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">ICPR</abbr> <figure> <picture> <img src="/assets/img/publication_preview/huang2025visibilitymvs.jpg" class="preview z-depth-1 rounded" width="100%" height="auto" alt="huang2025visibilitymvs.jpg" data-zoomable loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="huang2025visibilitymvs" class="col-sm-8"> <div class="title">Visibility-Aware Pixelwise View Selection for Multi-View Stereo Matching</div> <div class="author"> <em>Zhentao Huang</em>, Yukun Shi, and Minglun Gong </div> <div class="periodical"> <em>In Proceedings of the 27th International Conference on Pattern Recognition (ICPR)</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1007/978-3-031-78456-9_9" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a href="http://arxiv.org/abs/2302.07182" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://github.com/Ricky-S/Visibility-Aware-Pixelwise-View-Selection" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">huang2025visibilitymvs</span><span class="p">,</span>
+
+  @media (max-width: 767.98px) {
+    .home-hero {
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+
+    .home-hero h1 {
+      font-size: 2.1rem;
+    }
+
+    .home-photo {
+      order: -1;
+      width: 120px;
+    }
+
+    .home-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style> <div class="home"> <section class="home-hero"> <div> <h1> Zhentao Huang </h1> <p class="home-role">3D vision and neural rendering · PhD student, University of Guelph, Canada</p> <p>I build 3D scene representations that are efficient to render and easy to edit, across Gaussian Splatting, neural radiance fields and multi-view stereo. Advised by <a href="https://socs.uoguelph.ca/~minglun/" rel="external nofollow noopener" target="_blank">Professor Minglun Gong</a>.</p> <div class="home-links"> <a href="https://github.com/ZhentaoHuang" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a> <a href="https://scholar.google.com/citations?user=W_UynJcAAAAJ" rel="external nofollow noopener" target="_blank"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a> <a href="mailto:zhentao@uoguelph.ca"><i class="fa-solid fa-envelope" aria-hidden="true"></i>zhentao@uoguelph.ca</a> </div> </div> <div class="home-photo"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/prof_pic_zhentao-480.webp 480w,/assets/img/prof_pic_zhentao-800.webp 800w,/assets/img/prof_pic_zhentao-1400.webp 1400w," type="image/webp" sizes="210px"> <img src="/assets/img/prof_pic_zhentao.jpg?v=812926e0fbeec0b8ac5eda009e0f3a78" width="100%" height="auto" alt="Portrait of Zhentao Huang" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </source></picture> </figure> </div> </section> <div class="home-heading"> <h2>Featured work</h2> </div> <div class="home-cards"> <article class="home-card"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/featured/physlayer-480.webp 480w,/assets/img/featured/physlayer-800.webp 800w,/assets/img/featured/physlayer-1400.webp 1400w," type="image/webp" sizes="(min-width: 768px) 290px, 95vw"> <img src="/assets/img/featured/physlayer.jpg" width="100%" height="auto" alt="Two frames of a generated animation in which a yellow ball falls through a desert landscape" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </source></picture> </figure> <div class="home-card-body"> <h3>PhysLayer</h3> <div class="home-card-venue">ICME 2026</div> <p>Animates a still image from a text prompt with depth-aware physics, no full 3D reconstruction needed.</p> <div class="home-card-links"> <a href="https://arxiv.org/abs/2604.23574" aria-label="PhysLayer paper" rel="external nofollow noopener" target="_blank">Paper</a> </div> </div> </article> <article class="home-card"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/featured/sadh-480.webp 480w,/assets/img/featured/sadh-800.webp 800w,/assets/img/featured/sadh-1400.webp 1400w," type="image/webp" sizes="(min-width: 768px) 290px, 95vw"> <img src="/assets/img/featured/sadh.png" width="100%" height="auto" alt="An armadillo model shown as its internal anchor skeleton and as colored groups of surface patches" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </source></picture> </figure> <div class="home-card-body"> <h3>SADH</h3> <div class="home-card-venue">Preprint, 2026 · first author</div> <p>A compact 3D shape representation that ties surface patches to an internal skeleton, fitted from raw point clouds.</p> <div class="home-card-links"> <a href="https://arxiv.org/abs/2606.07337" aria-label="SADH paper" rel="external nofollow noopener" target="_blank">Paper</a> </div> </div> </article> <article class="home-card"> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/featured/texturedgs-480.webp 480w,/assets/img/featured/texturedgs-800.webp 800w,/assets/img/featured/texturedgs-1400.webp 1400w," type="image/webp" sizes="(min-width: 768px) 290px, 95vw"> <img src="/assets/img/featured/texturedgs.jpg" width="100%" height="auto" alt="A single Gaussian whose color and opacity vary over its surface, projected into two camera views" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </source></picture> </figure> <div class="home-card-body"> <h3>Textured-GS</h3> <div class="home-card-venue">Graphics Interface 2025 · first author</div> <p>Lets color and opacity vary across each Gaussian, improving rendering quality without adding Gaussians.</p> <div class="home-card-links"> <a href="https://arxiv.org/abs/2407.09733" aria-label="Textured-GS paper" rel="external nofollow noopener" target="_blank">Paper</a> <a href="https://github.com/ZhentaoHuang/Textured-GS" aria-label="Textured-GS code" rel="external nofollow noopener" target="_blank">Code</a> </div> </div> </article> </div> <div class="home-heading"> <h2>News</h2> <a href="/news/">All news</a> </div> <div class="news"> <div class="table-responsive"> <table class="table table-sm table-borderless"> <tr> <th scope="row" style="width: 6.5rem; white-space: nowrap">Jun 2026</th> <td> New preprint: <em>Skeletal-Anchored Dual Harmonics for Structured 3D Modeling</em> is on <a href="https://arxiv.org/abs/2606.07337" rel="external nofollow noopener" target="_blank">arXiv</a>. </td> </tr> <tr> <th scope="row" style="width: 6.5rem; white-space: nowrap">Apr 2026</th> <td> <em>PhysLayer: Language-Guided Layered Animation with Depth-Aware Physics</em> was accepted to <strong>ICME 2026</strong> (<a href="https://arxiv.org/abs/2604.23574" rel="external nofollow noopener" target="_blank">arXiv</a>). </td> </tr> <tr> <th scope="row" style="width: 6.5rem; white-space: nowrap">Jul 2025</th> <td> New preprint: <em>Gaussian Set Surface Reconstruction through Per-Gaussian Optimization</em> is on <a href="https://arxiv.org/abs/2507.18923" rel="external nofollow noopener" target="_blank">arXiv</a>. </td> </tr> </table> </div> </div> <div class="home-heading"> <h2>More publications</h2> <a href="/publications/">All publications</a> </div> <div class="publications"> <ol class="bibliography"> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">ICPR</abbr> <figure> <picture> <img src="/assets/img/publication_preview/huang2025visibilitymvs.jpg" class="preview z-depth-1 rounded" width="100%" height="auto" alt="huang2025visibilitymvs.jpg" data-zoomable loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="huang2025visibilitymvs" class="col-sm-8"> <div class="title">Visibility-Aware Pixelwise View Selection for Multi-View Stereo Matching</div> <div class="author"> <em>Zhentao Huang</em>, Yukun Shi, and Minglun Gong </div> <div class="periodical"> <em>In Proceedings of the 27th International Conference on Pattern Recognition (ICPR)</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1007/978-3-031-78456-9_9" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a href="http://arxiv.org/abs/2302.07182" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">arXiv</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://github.com/Ricky-S/Visibility-Aware-Pixelwise-View-Selection" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">huang2025visibilitymvs</span><span class="p">,</span>
   <span class="na">title</span> <span class="p">=</span> <span class="s">{Visibility-Aware Pixelwise View Selection for Multi-View Stereo Matching}</span><span class="p">,</span>
   <span class="na">author</span> <span class="p">=</span> <span class="s">{Huang, Zhentao and Shi, Yukun and Gong, Minglun}</span><span class="p">,</span>
   <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{Proceedings of the 27th International Conference on Pattern Recognition (ICPR)}</span><span class="p">,</span>
@@ -69,7 +218,7 @@
   <span class="na">author</span> <span class="p">=</span> <span class="s">{Huang, Zhentao and Shi, Yukun and Bruce, Neil and Gong, Minglun}</span><span class="p">,</span>
   <span class="na">year</span> <span class="p">=</span> <span class="s">{2024}</span><span class="p">,</span>
   <span class="na">note</span> <span class="p">=</span> <span class="s">{arXiv preprint arXiv:2402.13510}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> </ol> </div> <div class="social"> <div class="contact-icons"> <a href="mailto:zhentao@uoguelph.ca" title="Email"><i class="fa-solid fa-envelope"></i></a> <a href="https://scholar.google.com/citations?user=W_UynJcAAAAJ" title="Scholar userid" rel="external nofollow noopener" target="_blank"><i class="ai ai-google-scholar"></i></a> <a href="https://github.com/ZhentaoHuang" title="Github username" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-github"></i></a> <a href="https://www.researchgate.net/profile/Zhentao_Huang/" title="Research gate profile" rel="external nofollow noopener" target="_blank"><i class="ai ai-researchgate"></i></a> <a href="/feed.xml" title="Rss icon"><i class="fa-solid fa-square-rss"></i></a> </div> <div class="contact-note">The best way to reach me is by email. </div> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2027 Zhentao Huang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>. <script>if (location.hostname === "zhentaohuang.github.io") new Image().src = "https://mapmyvisitors.com/map.png?cl=ffffff&w=a&t=n&d=p3tjSN1HrpbQXMKtvQE6U_3fr13lO8wwO5ucLBtmf7U";</script> </div> </footer> <script>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> </ol> </div> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2027 Zhentao Huang. Built with <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> and <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a>. <script>if (location.hostname === "zhentaohuang.github.io") new Image().src = "https://mapmyvisitors.com/map.png?cl=ffffff&w=a&t=n&d=p3tjSN1HrpbQXMKtvQE6U_3fr13lO8wwO5ucLBtmf7U";</script> </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
