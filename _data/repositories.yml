@@ -1,10 +1,14 @@
-github_users:
-  - ZhentaoHuang
-
-repo_description_lines_max: 2
-
+# Shown on /repositories/. List public repositories only: a private or renamed one would link to a 404 page.
 github_repos:
-  - ZhentaoHuang/Textured-GS
-  - ZhentaoHuang/SealD-NeRF
-  - ZhentaoHuang/Retinal-Blood-Vessel-
-  - ZhentaoHuang/Analysis-OpenDS
+  - name: Textured-GS
+    url: https://github.com/ZhentaoHuang/Textured-GS
+    description: Gaussian Splatting with Spatially Defined Color and Opacity (Graphics Interface 2025)
+    language: C++
+  - name: SealD-NeRF
+    url: https://github.com/ZhentaoHuang/SealD-NeRF
+    description: Interactive Pixel-Level Editing for Dynamic Scenes by Neural Radiance Fields
+    language: Python
+  - name: Analysis-OpenDS
+    url: https://github.com/ZhentaoHuang/Analysis-OpenDS
+    description: Preprocessing, analysis and visualization of vehicle data recorded in OpenDS
+    language: Python
