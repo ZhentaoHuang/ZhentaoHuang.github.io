@@ -102,7 +102,7 @@ layout: default
   .home-cards {
     display: grid;
     gap: 1.25rem;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   }
 
   .home-card {
@@ -170,6 +170,12 @@ layout: default
     }
   }
 
+  @media (max-width: 991.98px) {
+    .home-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
   @media (max-width: 767.98px) {
     .home-hero {
       gap: 1rem;
@@ -184,7 +190,9 @@ layout: default
       order: -1;
       width: 120px;
     }
+  }
 
+  @media (max-width: 575.98px) {
     .home-cards {
       grid-template-columns: 1fr;
     }
@@ -243,7 +251,7 @@ layout: default
     <div class="home-cards">
       {% for work in page.featured_work %}
         <article class="home-card">
-          {% include figure.liquid loading="eager" path=work.image sizes="(min-width: 768px) 290px, 95vw" alt=work.image_alt %}
+          {% include figure.liquid loading="eager" path=work.image sizes="(min-width: 992px) 290px, (min-width: 576px) 47vw, 95vw" alt=work.image_alt %}
           <div class="home-card-body">
             <h3>{{ work.title }}</h3>
             <div class="home-card-venue">{{ work.venue }}</div>
